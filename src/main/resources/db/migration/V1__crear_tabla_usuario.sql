@@ -1,0 +1,7 @@
+CREATE TABLE usuario (
+    id BIGSERIAL PRIMARY KEY,
+    nombre VARCHAR(120) NOT NULL,
+    correo VARCHAR(160) NOT NULL UNIQUE,
+    clave VARCHAR(255) NOT NULL,
+    rol VARCHAR(30) NOT NULL DEFAULT 'cliente'
+);

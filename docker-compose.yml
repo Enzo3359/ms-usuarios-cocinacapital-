@@ -1,0 +1,15 @@
+services:
+  db-usuarios:
+    image: postgres:16
+    container_name: ms-usuarios-db
+    environment:
+      POSTGRES_DB: usuarios_db
+      POSTGRES_USER: usuarios_user
+      POSTGRES_PASSWORD: usuarios_pass
+    ports:
+      - "5433:5432"
+    volumes:
+      - data-usuarios:/var/lib/postgresql/data
+
+volumes:
+  data-usuarios:
