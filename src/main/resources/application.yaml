@@ -19,4 +19,4 @@ server:
 app:
   jwt:
     secret: ${JWT_SECRET:academico-cocina-capital-secreto-de-desarrollo-cambiar-en-produccion-32bytes}
-    expiracion-minutos: 120
+    expiracion-minutos: 1440
