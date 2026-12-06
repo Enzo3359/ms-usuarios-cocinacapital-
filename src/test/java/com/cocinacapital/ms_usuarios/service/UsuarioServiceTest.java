@@ -51,10 +51,10 @@ class UsuarioServiceTest {
 
         UsuarioDto dto = usuarioService.registrar(request);
 
-        assertThat(dto.nombre()).isEqualTo("Ana");
-        assertThat(dto.correo()).isEqualTo("ana@test.com");
-        assertThat(dto.rol()).isEqualTo(RolUsuario.CLIENTE);
-        assertThat(dto.token()).isEqualTo("token-fake");
+        assertThat(dto.getNombre()).isEqualTo("Ana");
+        assertThat(dto.getCorreo()).isEqualTo("ana@test.com");
+        assertThat(dto.getRol()).isEqualTo(RolUsuario.CLIENTE);
+        assertThat(dto.getToken()).isEqualTo("token-fake");
     }
 
     @Test
@@ -78,8 +78,8 @@ class UsuarioServiceTest {
 
         UsuarioDto dto = usuarioService.iniciarSesion(request);
 
-        assertThat(dto.correo()).isEqualTo("ana@test.com");
-        assertThat(dto.token()).isEqualTo("token-fake");
+        assertThat(dto.getCorreo()).isEqualTo("ana@test.com");
+        assertThat(dto.getToken()).isEqualTo("token-fake");
     }
 
     @Test

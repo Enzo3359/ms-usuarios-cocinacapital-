@@ -5,6 +5,7 @@ import com.cocinacapital.ms_usuarios.dto.RegistroRequest;
 import com.cocinacapital.ms_usuarios.dto.UsuarioDto;
 import com.cocinacapital.ms_usuarios.service.UsuarioService;
 import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -14,13 +15,10 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @RequestMapping("/api/usuarios")
+@RequiredArgsConstructor
 public class UsuarioController {
 
     private final UsuarioService usuarioService;
-
-    public UsuarioController(UsuarioService usuarioService) {
-        this.usuarioService = usuarioService;
-    }
 
     @PostMapping("/registro")
     public ResponseEntity<UsuarioDto> registrar(@Valid @RequestBody RegistroRequest request) {

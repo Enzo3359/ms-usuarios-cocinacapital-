@@ -6,9 +6,14 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+import lombok.AccessLevel;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
 
 @Entity
 @Table(name = "usuario")
+@Getter
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class Usuario {
 
     @Id
@@ -27,33 +32,10 @@ public class Usuario {
     @Column(nullable = false, length = 30)
     private String rol;
 
-    protected Usuario() {
-    }
-
     public Usuario(String nombre, String correo, String clave, String rol) {
         this.nombre = nombre;
         this.correo = correo;
         this.clave = clave;
         this.rol = rol;
-    }
-
-    public Long getId() {
-        return id;
-    }
-
-    public String getNombre() {
-        return nombre;
-    }
-
-    public String getCorreo() {
-        return correo;
-    }
-
-    public String getClave() {
-        return clave;
-    }
-
-    public String getRol() {
-        return rol;
     }
 }

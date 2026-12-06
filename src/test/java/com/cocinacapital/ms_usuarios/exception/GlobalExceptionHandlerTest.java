@@ -22,7 +22,7 @@ class GlobalExceptionHandlerTest {
 
         assertThat(respuesta.getStatusCode().value()).isEqualTo(409);
         assertThat(respuesta.getBody()).isNotNull();
-        assertThat(respuesta.getBody().mensaje()).contains("ana@test.com");
+        assertThat(respuesta.getBody().getMensaje()).contains("ana@test.com");
     }
 
     @Test
@@ -32,7 +32,7 @@ class GlobalExceptionHandlerTest {
 
         assertThat(respuesta.getStatusCode().value()).isEqualTo(401);
         assertThat(respuesta.getBody()).isNotNull();
-        assertThat(respuesta.getBody().mensaje()).isEqualTo("Correo o clave incorrectos");
+        assertThat(respuesta.getBody().getMensaje()).isEqualTo("Correo o clave incorrectos");
     }
 
     @Test
@@ -47,6 +47,6 @@ class GlobalExceptionHandlerTest {
 
         assertThat(respuesta.getStatusCode().value()).isEqualTo(400);
         assertThat(respuesta.getBody()).isNotNull();
-        assertThat(respuesta.getBody().errores()).containsEntry("correo", "El correo debe ser válido");
+        assertThat(respuesta.getBody().getErrores()).containsEntry("correo", "El correo debe ser válido");
     }
 }

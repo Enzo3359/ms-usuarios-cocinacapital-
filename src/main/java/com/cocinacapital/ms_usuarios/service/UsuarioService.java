@@ -9,30 +9,26 @@ import com.cocinacapital.ms_usuarios.model.RolUsuario;
 import com.cocinacapital.ms_usuarios.model.Usuario;
 import com.cocinacapital.ms_usuarios.repository.UsuarioRepository;
 import com.cocinacapital.ms_usuarios.security.JwtService;
+import lombok.RequiredArgsConstructor;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 @Service
+@RequiredArgsConstructor
 public class UsuarioService {
 
     private final UsuarioRepository usuarioRepository;
     private final PasswordEncoder passwordEncoder;
     private final JwtService jwtService;
 
-    public UsuarioService(UsuarioRepository usuarioRepository, PasswordEncoder passwordEncoder, JwtService jwtService) {
-        this.usuarioRepository = usuarioRepository;
-        this.passwordEncoder = passwordEncoder;
-        this.jwtService = jwtService;
-    }
-
     public UsuarioDto registrar(RegistroRequest request) {
-        if (usuarioRepository.existsByCorreo(request.correo())) {
-            throw new CorreoYaRegistradoException(request.correo());
+        if (usuarioRepository.existsByCorreo(request.getCorreo())) {
+            throw new CorreoYaRegistradoException(request.getCorreo());
         }
         Usuario usuario = new Usuario(
-                request.nombre(),
-                request.correo(),
-                passwordEncoder.encode(request.clave()),
+                request.getNombre(),
+                request.getCorreo(),
+                passwordEncoder.encode(request.getClave()),
                 RolUsuario.CLIENTE
         );
         usuario = usuarioRepository.save(usuario);
@@ -40,9 +36,9 @@ public class UsuarioService {
     }
 
     public UsuarioDto iniciarSesion(LoginRequest request) {
-        Usuario usuario = usuarioRepository.findByCorreo(request.correo())
+        Usuario usuario = usuarioRepository.findByCorreo(request.getCorreo())
                 .orElseThrow(CredencialesInvalidasException::new);
-        if (!passwordEncoder.matches(request.clave(), usuario.getClave())) {
+        if (!passwordEncoder.matches(request.getClave(), usuario.getClave())) {
             throw new CredencialesInvalidasException();
         }
         return construirDto(usuario);
